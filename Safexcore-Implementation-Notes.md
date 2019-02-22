@@ -251,6 +251,21 @@ Implementation of protocol buffer endpoints (to lower the communication overhead
 
 ## Difficulty
 
+Mining block difficulty strategy is very important in terms of network stability, miner incentive and attack prevention. Safex inherited Monero difficulty policy, which was more suited for the big and stable coins with big network hash rate.
+
+From version 3, block difficulty calculation has changed to [LWMA](https://github.com/zawy12/difficulty-algorithms/issues/3). Implementation is in _Blockchain::get_difficulty_for_next_block()_ and _Blockchain::get_next_difficulty_for_alternative_chain()_ functions.
+
+Node keeps track of window of last 60 blocks of cumulative difficulties and their timestamps. Timestamps are then weighted, so that timestamps from more recent blocks carry more weight and affect more the difficulty. Total cumulative work of 60 block span is multiplied with with the adjusted target (that should be 2 minutes), and divided with sum of weighted timestamps.
+
+
+     lenght = 60;
+     target_seconds = 120;
+     target = 9909 * (((length) / 2) * target_seconds) / 10000;
+     difficulty = total_work * target / weighed_timestamps;
+
+
+
+
 ## Proof of work mining
 
 Safex block production is based on Cryptonight v8 algorithm. Proof of work code/logic is mirroring the Monero original source code. The objective of the mining algorithm for the Safex Blockchain is to maintain access for mining by GPU and CPU and resisting ASIC (Application specific integrated circuit) production which limits the groups participation in the block production process. The mining of Safex Cash mission is to be as horizontal as possible and the mining algorithm will evolve to reflect that. Safex development team is planning to update mining algorithm with respect to Monero upstream changes.
