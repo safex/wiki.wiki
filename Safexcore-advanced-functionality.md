@@ -1,4 +1,3 @@
-# Safexcore advanced functionality 
 
 This document is draft, and current work in progress. Comments and contributions are welcome.
 
