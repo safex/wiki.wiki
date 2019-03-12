@@ -108,7 +108,11 @@ Locked token outputs (in the form of `txout_to_script`) will be tracked in the s
 
 ![Token lock](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenLock.png)
 
+
 ![Token Unlock](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenUnlockComand.png)
+
+
+![Token Collect](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenCollect.png)
 
 ### Fee collection 
 
