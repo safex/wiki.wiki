@@ -23,7 +23,7 @@ Script transaction output keeps state of previous command execution on the block
 
 Fields:
 
-**Output type** - txout_to_script output type, represents output domain
+**Output type** - `txout_to_script` output type, represents output domain
 
 **Keys** - array of public keys of the output owners. By having private key that matches public key, owner can use, “spend” script output. In some cases (e.g. token locking), there is one owner, but in more complex cases (e.g. escrow), there could be multiple owners (for example 2 out of 3 owners must sign output and transaction output must go through multiple steps to be fully utilized).
 
@@ -51,9 +51,9 @@ C++ definition of _txout_to_script_:
 Fields:
 
 
-**Prev** - hash of the _txout_to_script_ which state is referenced in this input, which is “used” for this input.
+**Key Offsets** - reference to previous inputs that should be spent
 
-**Key Image** - proof that the owner of _txout_to_script_ has private keys and is able to “spend” it. Also prevents double spend
+**Key Image** - proof that the owner of inputs that shuold be spent has private keys and is able to “spend” it. Also prevents double spend.
 
 **Amount** - cash amount input to the transaction, must be equal to spent `txout_to_script` amount
 
@@ -65,7 +65,7 @@ C++ definition:
 ```
 struct txin_to_script
 {
- crypto::hash prev; //Hash of the previous txout_to_script that is being "spend" and its state used as input
+ std::vector<uint64_t> key_offsets; //offsets of previous inputs that should be spent
  crypto::key_image k_image = AUTO_VAL_INIT(k_image); // double spending protection, only owner of previous txout_to_script can use it
  uint64_t amount = 0; //Safex Cash amount as input
  uint64_t token_amount = 0; //Safex Token amount as input
