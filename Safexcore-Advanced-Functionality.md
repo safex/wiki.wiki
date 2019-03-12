@@ -61,6 +61,8 @@ Fields:
 
 **Script** - script is a command executed on the input of transaction in the process of transaction verification. `txin_to_script` script field is parsed for command and its arguments, and is then executed. Input data/state of the referenced (spent) `txout_to_script` gives context for the command execution. Result of the execution is used further in creation of the transaction outputs.
 
+![Txin_to_script](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TxinToScript.png)
+
 C++ definition:
 ```
 struct txin_to_script
