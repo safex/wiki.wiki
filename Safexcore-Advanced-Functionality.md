@@ -23,7 +23,7 @@ Script transaction output keeps state of previous command execution on the block
 
 Fields:
 
-**Output type** - `txout_to_script` output type, represents output domain
+**Output type** - `txout_to_script` output type, specifies output type (e.g. locked tokens)
 
 **Keys** - array of public keys of the output owners. By having private key that matches public key, owner can use, “spend” script output. In some cases (e.g. token locking), there is one owner, but in more complex cases (e.g. escrow), there could be multiple owners (for example 2 out of 3 owners must sign output and transaction output must go through multiple steps to be fully utilized).
 
