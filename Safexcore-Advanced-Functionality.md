@@ -89,8 +89,9 @@ Data byte field in the output will keep result of the command execution and fina
 | Domain | Command | Command code | Arguments | Result
 | ------------- | ------------- | ------------- | ------------- | -------------
 |  | nop | 0x00 | None | Ignore script field, nothing to execute
-| token_locking | Token Lock | 0x01 | Local token amount | Global id of locked tokens output, block height
+| token_locking | Token Lock | 0x01 | Local token amount | Global id of locked tokens output, block height, number of tokens locked
 | token_locking | Token Unlock | 0x02 | Local token amount | Keyimage of spent token locked txout_to_script
+| token_locking | Collect Interest | 0x03 | Id of the locked tokens input | Keyimage of spent token locked txout_to_script
 
 
 ### Token locking/unlocking
@@ -98,6 +99,7 @@ Data byte field in the output will keep result of the command execution and fina
 In order to earn interest from tokens in possession, token holders will be able to lock tokens. Tokens must be locked for at least minimum defined period of time to collect fee (for example 1000 blocks) and will stay locked until they are manually unlocked by request with another transaction. There will be minimum amount of tokens to be locked (for example 10000 tokens). Token interest will be calculated  for every rounded 1000 blocks, by summing all collected fees from trading and dividing it to the number of locked tokens. If one token holder tokens stay locked for example for 20400 blocks, interest would be calculated as sum of twenty 1000-blocks-window interests for that period.
 
 Fee collection will happen in the token unlock procedure, where calculated interest will be output of the transaction together with the unlocked tokens that return to their holder as `txout_token_to_key` UTXO. No tokens will be burned during lock/unlock process. On demand token locking/unlocking will cost only small Safex Cash transaction fee that miners take to include transaction in the block. Alternative solution to regularly distribute fee to all token holders with locked tokens is abandoned because of the high cost and possible big number of token holders.
+It will be possible for token holder to collect interest, and relock tokens (restart window for locked tokens) in one single atomic transaction, named _collect_.
 
 Locked token outputs (in the form of `txout_to_script`) will be tracked in the separate database table. Nodes will also keep track of all collected network fee outputs.
 
