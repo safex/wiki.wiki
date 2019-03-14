@@ -246,16 +246,13 @@ Implementation of protocol buffer endpoints (to lower the communication overhead
 ## Node database
 ### Database
 
-For storing blockchain data Safex blockchain uses LLDB. LLDB is abbrevation for Lighting Memory-Mapped Database. Its software library that provides high-performance embedded transactional database in form of key-value store.
+For storing blockchain data Safex blockchain uses LMDB. LMDB is abbrevation for Lighting Memory-Mapped Database. Its software library that provides high-performance embedded transactional database in form of key-value store.
 
 #### Code structure
 
 Code for handling database itself is in `src/blockchain_db/`. Upper layers communicate with database through `BlockchainDB` class (`src/blockchain_db/blockchain_db.h`/`.cpp`), which will be inherited to specific implementation of database handling objects. This way its achieved that upper layers does not depend on database-specific stuff.
 
-<!-- Image  -->
-<p align="center">
   ![Class diagram of BlockchainDB related classes](https://github.com/safex/wiki/blob/master/Safexcore_Implementation_Notes/blockchain_class_db.png)
-</p>
 
 Even if there are two specific implementaion of database classes (berkleydb and lmdb), lmdb is primarily used.
 
