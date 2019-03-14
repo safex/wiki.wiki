@@ -244,6 +244,59 @@ Implementation of protocol buffer endpoints (to lower the communication overhead
 
 
 ## Node database
+### Database
+
+For storing blockchain data Safex blockchain uses LLDB. LLDB is abbrevation for Lighting Memory-Mapped Database. Its software library that provides high-performance embedded transactional database in form of key-value store.
+
+#### Code structure
+
+Code for handling database itself is in `src/blockchain_db/`. Upper layers communicate with database through `BlockchainDB` class (`src/blockchain_db/blockchain_db.h`/`.cpp`), which will be inherited to specific implementation of database handling objects. This way its achieved that upper layers does not depend on database-specific stuff.
+
+<!-- Image  -->
+<p align="center">
+  ![Class diagram of BlockchainDB related classes](img/blockchain_class_db.png)
+</p>
+
+Even if there are two specific implementaion of database classes (berkleydb and lmdb), lmdb is primarily used.
+
+#### Database layout
+
+Safex blockchain uses 14 different tables in database to function. Data is stored in database in form of key value tables. Any table has exactly two fields, key and value. Value field can be array of values.
+
+#### Blocks
+
+| Table name | key | value |
+|------------|-----|-------|
+| `block_heights` | `Block Hash` | Block Height |
+| `block_info` | `Block ID` | {Block Metadata} |
+| `blocks` | `Block ID` | Block Blob |
+
+Blocks are identified by hash. For storage efficiency, a 64-bit integer ID is used instead of hash. Block ID is also referred as block height. Table `blocks` is used to map between `block hash` and `Block ID`.
+
+#### Outputs
+
+| Table name | key | value |
+|------------|-----|-------|
+| `output_txs` | `Output ID` | {`TxHash`, local index} |
+| `output_token_amounts` | `token_amount` | {amount output index, metadata}... |
+| `output_amounts` | `amount` | {amount output index, metadata}... |
+| `spent_keys` | input_hash | - |
+
+As blocks outputs are also identified with hash and here are identified with 64-bit integer ID. Output ID is specific for database module and its not used outside of it. An "amount output index" `N` refers to the `Nth` output of a specific amount. An "output local index" `N` refers to the `Nth` output of a specific transaction.
+
+
+#### Transactions
+
+| Table name | key | value |
+|------------|-----|-------|
+| `tx_indices` | `TxHash` | {`TxID`, tx metadata} | // unlock_time, block_id
+| `tx_outputs` | `TxID` | [tx amount, output indices] |
+| `txs` | `TxID` | tx blob |
+| `txpool_blob` | `TxHash` | tx blob |
+| `txpool_meta` | `TxHash` | tx metada|
+
+Situation is similar as with `blocks` and `outputs`. With exception that `TxID` is partially used out of this module. The `TxID` is returned by `tx_exists()` and used by `get_tx_amount_output_indices()`. And its globally unique.
+
 
 ## Mining
 
