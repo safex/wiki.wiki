@@ -254,7 +254,7 @@ Code for handling database itself is in `src/blockchain_db/`. Upper layers commu
 
 <!-- Image  -->
 <p align="center">
-  ![Class diagram of BlockchainDB related classes](img/blockchain_class_db.png)
+  ![Class diagram of BlockchainDB related classes](https://github.com/safex/wiki/blob/master/Safexcore_Implementation_Notes/blockchain_class_db.png)
 </p>
 
 Even if there are two specific implementaion of database classes (berkleydb and lmdb), lmdb is primarily used.
