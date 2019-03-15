@@ -120,4 +120,55 @@ Accounts and trade offers will be covered later in this document. This illustrat
 
 ![Trade offer purchase](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TradeOfferPurchase.png)
 
+## Accounts
+
+Account is basic user profile on the Safex blockchain. It is used for access of higher level services on the blockchain.
+
+Account has following properties:
+* Account key
+* Username
+* Email (opti
+* Avatar
+* Description
+* Keys for message encryption (TBD: PGP keys or more modern alternatives)
+* Reputation
+
+Account key and username are immutable and identify account. Account key, username, keys for message encryption and reputation are mandatory fields for normal account functionality. Rest is optional. Mandatory account fields must be specified at the moment of account creation. Optinal fields could also be added/edited later. User must be able to choose amount of informations he wants to reveal about himself.
+
+Account is not cryptographically linked to any Safex address. Wallet will automatically manage available Safex cash addresses for payments and refunds when account actions (e.g. trade, create offer) are performed. In this case buyer addresses will be anonymous by default protected by ring signature, i.e. transaction observer will not know which input from ring signature belongs to account that is buying something. On the other side, buyer will have to publish refund address (for example he could create some subaddress used only as refund address). Vendor will be able to specify receiving address for trade offers he is creating.
+
+### Account fields
+**Account key** is public key, used for verification of account actions, that are signed with account private key. 
+**Username** is human readable name of the account, unique in the whole blockchain.
+**PGP keys** (mandatory) are used for encrypted messaging between accounts. Messaging will be performed offchain. Optimally use some other cryptographic scheme for messaging. Wallet should manage those keys and encrypted messaging for user convenience.
+**Reputation** (mandatory) is linked to an account. Will be described in separate chapter.
+**Email** (optional) – for email communication with a user.
+**Avatar** (optional) is link to the avatar image. It could be stored on IPFS or somewhere else.
+**Description** (optional) is link to the off-chain description of the user. Could be for example remote IPFS JSON file, with additional user info.
+
+Additional account properties (fields) could be added in future network updates.
+
+Mandatory account information is kept on chain. Optional fields may be kept off-chain, and url to them kept on-chain. There will be separate transaction mechanisms for creation, editing and closing of accounts. 
+
+
+Account creation will require account **creational token**. Account creational token will be generated with a separate transaction where 100 Safex Tokens are locked for a period of around 1 month and then returned to the owner in full amount.  Account creational token will be transferable to other persons (for example user could give away account creational tokens to invite new users to the Safex blockchain network). In the early days of the network there may be faucet for distribution of creational tokens to speed up platform adoption.
+
+On the blockchain, account will be created with account creational transaction, where account creational token and all the data are transaction input, and _txout_to_script_ utxo with account entity is transaction output.
+
+Some possible actions that account may be able to perform:
+
+* Account can be buyer, seller, and moderator in the trade
+* Send encrypted messages to other accounts.
+* Create and manage simple trade offers.
+* Create and manage title markets.
+* Create and manage auctions and crowdfunding campaigns.
+* Buy and bid on offers.
+* Perform as an arbiter on escrow.
+* Rate other user accounts (only if participated in trade).
+* Become voting member of governance (TBD).
+
+
+
+
+
 
