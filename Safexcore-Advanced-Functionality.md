@@ -124,19 +124,12 @@ Nodes will track number of locked tokens that participate in fee distribution an
 #### Output tables
 
 | Table name | key | value |
-
 |------------|-----|-------|
-
 | `output_txs` | `Output ID` | {`TxHash`, local index} |
-
 | `output_advanced` | `Output ID` | {output type specific data}... |
-
 | `output_advanced_type` | `Output type` | {Output Id of outputs from `output_advanced` table}... |
-
 | `token_locked_sum` | `interval` | token sum |
-
 | `network_fee` | `interval` | collected fee sum |
-
 | `token_lock_expiry` | `block_number` | {list of loked outputs that expiry on this block number} |
 
 New type of outputs, `txout_to_script` will be processed as part of transaction in the same way as existing cash and token outputs. Global output ID of the `txout_to_script` will be placed to the `output_txs` table, togther with transaction and output local transaction index.
