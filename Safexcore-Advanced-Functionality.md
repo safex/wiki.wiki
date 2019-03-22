@@ -114,6 +114,44 @@ Locked token outputs (in the form of `txout_to_script`) will be tracked in the s
 
 ![Token Collect](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenCollect.png)
 
+
+Tokens default locking period will be determined (for example 1 year). That means that tokens will collect interest for a default period without user intervention. If the tokens are unlocked/locked again, or interest is collected with special transaction (collect command), default locking period is restarted. If the default locking period expires, token will stay locked, but will not collect interest until they are relocked or collect interest transaction is performed on them. Token holder will not loose first default period interest no matter how long tokens stay locked. Purpose of this default period is to prevent cumulative loss of Safex cash supply in the case of forgotten wallets or lost private keys of token holders.
+
+Nodes will track number of locked tokens that participate in fee distribution and update active token balance after every lock/unlock transaction. They will also track expiry period for every locked token output, and will know how many tokens are locked and should earn interest at beginning of every interval (interval will begin at every round number of blocks+1, for example first interval is from 0001-1000, second 1001-2000, etc). At the first block of new interval, number of locked tokens is frozen and is used for fee distribution calculation during that period. Number of locking/unlocking/expiry events that happen during that period will impact fee distribution calculation in the next 1000 blocks window. 
+
+### Database
+
+#### Output tables
+
+| Table name | key | value |
+
+|------------|-----|-------|
+
+| `output_txs` | `Output ID` | {`TxHash`, local index} |
+
+| `output_advanced` | `Output ID` | {output type specific data}... |
+
+| `output_advanced_type` | `Output type` | {Output Id of outputs from `output_advanced` table}... |
+
+| `token_locked_sum` | `interval` | token sum |
+
+| `network_fee` | `interval` | collected fee sum |
+
+| `token_lock_expiry` | `block_number` | {list of loked outputs that expiry on this block number} |
+
+New type of outputs, `txout_to_script` will be processed as part of transaction in the same way as existing cash and token outputs. Global output ID of the `txout_to_script` will be placed to the `output_txs` table, togther with transaction and output local transaction index.
+
+Detailed `txout_to_script` data will be placed to `output_advanced` table. Id of the `txout_to_script` will be autoincrement `Output ID` from the `output_txs` table. In transaction intputs, `txout_to_script` outputs will be referenced by `Output ID`. Table `output_advanced_type` will cache indexes per type of advanced output (for example, for type locked token output, it will keep array of  `Output ID` values of outputs that are of that type).
+
+Interval table `token_locked_sum` will track amount of tokens at the beginning of every fee interval (e.g. 1000 blocks). 
+
+Table `network_fee` will hold information of the sum of total collected network fees for interval periods.
+
+Table `token_lock_expiry` will cash info about token outputs and their default period expiry blocks, to speed up calculation of token sum for intervals in `token_locked_sum` table.
+
+To ease calculations and comparisons, intervals will be represented with latest block number in that interval, for example second interval is 2000, 23 interval is 23000 etc. 
+
+
 ### Fee collection 
 
 Accounts and trade offers will be covered later in this document. This illustration is for the purpose of fee collection demonstration. As output of every fulfilled trade offer, there will be Safex cash output that will belong to the network and will be input in fee calculation and redistribution.
