@@ -287,7 +287,7 @@ As blocks outputs are also identified with hash and here are identified with 64-
 | Table name | key | value |
 |------------|-----|-------|
 | `tx_indices` | `TxHash` | {`TxID`, tx metadata} | // unlock_time, block_id
-| `tx_outputs` | `TxID` | [tx amount, output indices] |
+| `tx_outputs` | `TxID` | [amount output indices] |
 | `txs` | `TxID` | tx blob |
 | `txpool_blob` | `TxHash` | tx blob |
 | `txpool_meta` | `TxHash` | tx metada|
