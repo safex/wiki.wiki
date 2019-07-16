@@ -7,3 +7,5 @@
 **Safex core** 
 - [Safexcore Implementation Notes](https://github.com/safex/wiki/wiki/Safexcore-Implementation-Notes)
 - [Safexcore Release Procedure](https://github.com/safex/wiki/wiki/Safexcore-Release-Procedure)
+- [Safexcore Advanced Functionality](https://github.com/safex/wiki/wiki/Safexcore-Advanced-Functionality)
+
