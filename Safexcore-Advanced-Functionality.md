@@ -15,7 +15,7 @@ Transaction fields:
 
 ![Transaction Fields](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TransactionFields.png)
 
-To attach advanced state to the UTXO and enable advanced scenarios, new type of UTXO named  `txout_to_script` will be used. Transaction version 2 will be used for transactions that can have `txout_to_script` outputs. They carry state, context of the advanced Safex blockchain entities and operations. Similarly, `txin_to_script` inputs that process, "spend" `txout_to_script` outputs have a script field that represents command that must be executed as part of transaction and that will produce new `txout_to_script` output in that transaction. Additionally, version 2 transactions will have additional domain field in the extra signature, that should ease transaction verification with respect to the transaction domain. For example, domain could be “token_locking”, “title_markets”... . Version 1 transaction will continue to coexist on network for ordinary cash, token and migration transfers.
+To attach advanced state to the UTXO and enable advanced scenarios, new type of UTXO named  `txout_to_script` will be used. Transaction version 2 will be used for transactions that can have `txout_to_script` outputs. They carry state, context of the advanced Safex blockchain entities and operations. Similarly, `txin_to_script` inputs that process, "spend" `txout_to_script` outputs have a script field that represents command that must be executed as part of transaction and that will produce new `txout_to_script` output in that transaction. Additionally, version 2 transactions will have additional domain field in the extra signature, that should ease transaction verification with respect to the transaction domain. For example, domain could be “token_stake”, “title_markets”... . Version 1 transaction will continue to coexist on network for ordinary cash, token and migration transfers.
 
 ### Script transaction output
 
@@ -23,9 +23,9 @@ Script transaction output keeps state of previous command execution on the block
 
 Fields:
 
-**Output type** - `txout_to_script` output type, specifies output type (e.g. locked tokens)
+**Output type** - `txout_to_script` output type, specifies output type (e.g. staked tokens)
 
-**Keys** - array of public keys of the output owners. By having private key that matches public key, owner can use, “spend” script output. In some cases (e.g. token locking), there is one owner, but in more complex cases (e.g. escrow), there could be multiple owners (for example 2 out of 3 owners must sign output and transaction output must go through multiple steps to be fully utilized).
+**Keys** - array of public keys of the output owners. By having private key that matches public key, owner can use, “spend” script output. In some cases (e.g. token staking), there is one owner, but in more complex cases (e.g. escrow), there could be multiple owners (for example 2 out of 3 owners must sign output and transaction output must go through multiple steps to be fully utilized).
 
 **Amount** - Safex cash amount that exist in the output. Like `txout_to_key` output can hold Safex Cash, in the same way `txout_to_script` output keeps Safex Cash.
 
@@ -92,32 +92,32 @@ Data byte field in the output will keep result of the input command execution an
 | Domain | Command | Command code | Arguments | Result
 | ------------- | ------------- | ------------- | ------------- | -------------
 |  | nop | 0x00 | None | Ignore script field, nothing to execute
-| token_locking | Token Lock | 0x01 | Local token amount | Output with locked tokens
-| token_locking | Token Unlock | 0x02 | Id of the locked token output on blockchain  | Token output with unlocked tokens
-| token_locking | Collect Interest | 0x03 | Id of the locked token output on blockchain  | Output with locked tokens and Safex cash output with interest 
+| token_staking | Token Stake | 0x01 | Local token amount | Output with staked tokens
+| token_staking | Token Unstake | 0x02 | Id of the staked token output on blockchain  | Token output with unlocked tokens
+| token_staking | Collect Interest | 0x03 | Id of the staked token output on blockchain  | Output with staked tokens and Safex cash output with interest 
 
 
-### Token locking/unlocking
+### Token staking/unstaking
 
-In order to earn interest from tokens in possession, token holders will be able to lock tokens. Tokens must be locked for at least minimum defined period of time to collect fee (for example 1000 blocks) and will stay locked until they are manually unlocked by request with another transaction. There will be minimum amount of tokens to be locked (for example 10000 tokens). Token interest will be calculated  for every rounded 1000 blocks, by summing all collected fees from trading and dividing it to the number of locked tokens. If one token holder tokens stay locked for example for 20400 blocks, interest would be calculated as sum of twenty 1000-blocks-window interests for that period.
+In order to earn interest from tokens in possession, token holders will be able to stake tokens. Tokens must be staked for at least minimum defined period of time to collect fee (for example 1000 blocks) and will stay staked until they are manually unstaked by request with another transaction. There will be minimum amount of tokens to be staked (for example 10000 tokens). Token interest will be calculated  for every rounded 1000 blocks, by summing all collected fees from trading and dividing it to the number of staked tokens. If one token holder tokens stay staked for example for 20400 blocks, interest would be calculated as sum of twenty 1000-blocks-window interests for that period.
 
-Fee collection will happen in the token unlock procedure, where calculated interest will be output of the transaction together with the unlocked tokens that return to their holder as `txout_token_to_key` UTXO. No tokens will be burned during lock/unlock process. On demand token locking/unlocking will cost only small Safex Cash transaction fee that miners take to include transaction in the block. Alternative solution to regularly distribute fee to all token holders with locked tokens is abandoned because of the high cost and possible big number of token holders.
-It will also be possible for token holder to collect interest, and relock tokens (restart window for locked tokens) in one single atomic transaction, named _collect_.
+Fee collection will happen in the token unstake procedure, where calculated interest will be output of the transaction together with the unstaked tokens that return to their holder as `txout_token_to_key` UTXO. No tokens will be burned during stake/unstake process. On demand token staking/unstaking will cost only small Safex Cash transaction fee that miners take to include transaction in the block. Alternative solution to regularly distribute fee to all token holders with staked tokens is abandoned because of the high cost and possible big number of token holders.
+It will also be possible for token holder to collect interest, and restake tokens (restart window for staked tokens) in one single atomic transaction, named _collect_.
 
-Locked token outputs (in the form of `txout_to_script`) will be tracked in the separate database table. Nodes will also keep track of all collected network fee outputs.
+Staked token outputs (in the form of `txout_to_script`) will be tracked in the separate database table. Nodes will also keep track of all collected network fee outputs.
 
-![Token lock](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenLock.png)
+![Token Stake](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenLock.png)
 
 
-![Token Unlock](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenUnlockComand.png)
+![Token Unstake](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenUnlockComand.png)
 
 
 ![Token Collect](https://github.com/safex/wiki/blob/master/AdvancedFunctionality/TokenCollect.png)
 
 
-Tokens default locking period will be determined (for example 1 year). That means that tokens will collect interest for a default period without user intervention. If the tokens are unlocked/locked again, or interest is collected with special transaction (collect command), default locking period is restarted. If the default locking period expires, token will stay locked, but will not collect interest until they are relocked or collect interest transaction is performed on them. Token holder will not loose first default period interest no matter how long tokens stay locked. Purpose of this default period is to prevent cumulative loss of Safex cash supply in the case of forgotten wallets or lost private keys of token holders.
+Tokens default staking period will be determined (for example 1 year). That means that tokens will collect interest for a default period without user intervention. If the tokens are unstaked/staked again, or interest is collected with special transaction (collect command), default locking period is restarted. If the default locking period expires, token will stay staked, but will not collect interest until they are restaked or collect interest transaction is performed on them. Token holder will not loose first default period interest no matter how long tokens stay staked. Purpose of this default period is to prevent cumulative loss of Safex cash supply in the case of forgotten wallets or lost private keys of token holders.
 
-Nodes will track number of locked tokens that participate in fee distribution and update active token balance after every lock/unlock transaction. They will also track expiry period for every locked token output, and will know how many tokens are locked and should earn interest at beginning of every interval (interval will begin at every round number of blocks+1, for example first interval is from 0001-1000, second 1001-2000, etc). At the first block of new interval, number of locked tokens is frozen and is used for fee distribution calculation during that period. Number of locking/unlocking/expiry events that happen during that period will impact fee distribution calculation in the next 1000 blocks window. 
+Nodes will track number of staked tokens that participate in fee distribution and update active token balance after every stake/unstake transaction. They will also track expiry period for every staked token output, and will know how many tokens are staked and should earn interest at beginning of every interval (interval will begin at every round number of blocks+1, for example first interval is from 0001-1000, second 1001-2000, etc). At the first block of new interval, number of staked tokens is frozen and is used for fee distribution calculation during that period. Number of staking/unstaking/expiry events that happen during that period will impact fee distribution calculation in the next 1000 blocks window. 
 
 ### Database
 
@@ -130,11 +130,11 @@ Nodes will track number of locked tokens that participate in fee distribution an
 | `output_advanced_type` | `Output type` | {Output Id of outputs from `output_advanced` table}... |
 | `token_locked_sum` | `interval` | token sum |
 | `network_fee_sum` | `interval` | collected fee sum |
-| `token_lock_expiry` | `block_number` | {list of loked outputs that expiry on this block number} |
+| `token_lock_expiry` | `block_number` | {list of staked outputs that expiry on this block number} |
 
 New type of outputs, `txout_to_script` will be processed as part of transaction in the same way as existing cash and token outputs. Global output ID of the `txout_to_script` will be placed to the `output_txs` table, togther with transaction and output local transaction index.
 
-Detailed `txout_to_script` data will be placed to `output_advanced` table. Id of the `txout_to_script` will be autoincrement `Output ID` from the `output_txs` table. In transaction intputs, `txout_to_script` outputs will be referenced by `Output ID`. Table `output_advanced_type` will cache indexes per type of advanced output (for example, for type locked token output, it will keep array of  `Output ID` values of outputs that are of that type).
+Detailed `txout_to_script` data will be placed to `output_advanced` table. Id of the `txout_to_script` will be autoincrement `Output ID` from the `output_txs` table. In transaction intputs, `txout_to_script` outputs will be referenced by `Output ID`. Table `output_advanced_type` will cache indexes per type of advanced output (for example, for type staked token output, it will keep array of  `Output ID` values of outputs that are of that type).
 
 Interval table `token_locked_sum` will track amount of tokens at the beginning of every fee interval (e.g. 1000 blocks). 
 
@@ -182,7 +182,7 @@ Additional account properties (fields) could be added in future network updates.
 Mandatory account information is kept on chain. Optional fields may be kept off-chain, and url to them kept on-chain. There will be separate transaction mechanisms for creation, editing and closing of accounts. 
 
 
-Account creation will require account **creational token**. Account creational token will be generated with a separate transaction where 100 Safex Tokens are locked for a period of around 1 month and then returned to the owner in full amount.  Account creational token will be transferable to other persons (for example user could give away account creational tokens to invite new users to the Safex blockchain network). In the early days of the network there may be faucet for distribution of creational tokens to speed up platform adoption.
+Account creation will require account **creational token**. Account creational token will be generated with a separate transaction where 100 Safex Tokens are staked for a period of around 1 month and then returned to the owner in full amount.  Account creational token will be transferable to other persons (for example user could give away account creational tokens to invite new users to the Safex blockchain network). In the early days of the network there may be faucet for distribution of creational tokens to speed up platform adoption.
 
 On the blockchain, account will be created with account creational transaction, where account creational token and all the data are transaction input, and _txout_to_script_ utxo with account entity is transaction output.
 
