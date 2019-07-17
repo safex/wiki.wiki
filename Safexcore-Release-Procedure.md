@@ -145,6 +145,29 @@ Perform GPU solo mining test, information about build procedures are available [
 
 ### Safex Cash Orbiter Wallet
 
+Build Safex Cash Orbiter Wallet master branch (by syncing github repo and build it from scratch).
+
+Test following actions:
+
+* Crete new wallet from keys
+* Close and open existing wallet
+* Recover wallet from keys
+* Recover wallet from seed phrase
+* Show seed and keys in settings tab
+* Observe that wallet is connected to node, and that block height is updated properly as new blocks are mined
+* Cash and token transactions
+  * Send some cash from another wallet to this wallet and confirm balance update
+  * Send some tokens from another wallet to this wallet and confirm balance update
+  * Test sending cash to another address with default mixin
+  * Test sending cash to another address with lowest mixin(1)
+  * Test sending cash to another address with short payment id
+  * Test sending cash to another address with long payment id
+  * Test sending tokens to another address with default mixin
+  * Test sending tokens to another address with lowest mixin(1)
+  * Test sending tokens to another address with short payment id
+  * Test sending tokens to another address with long payment id
+  * Test sending tokens to another address
+* Check transaction history, if all receiving and sending transactions are listed
 
 
 ## Community tests
