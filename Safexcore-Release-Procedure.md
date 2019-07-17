@@ -5,7 +5,7 @@
 
 This document describes release procedure of [safexcore](https://github.com/safex/safexcore) project.
 
-Development and bugfixes for current production release are performed on [develop](/github/safexcore/tree/develop) branch. Latest stable source code is on [master](/github/safexcore/tree/master) branch. Latest proof of concept development source code resides on [develop-poc](/github/safexcore/tree/develop-poc) branch.
+Development and bugfixes for current production release are performed on [develop](/safex/safexcore/tree/develop) branch. Latest stable source code is on [master](/safex/safexcore/tree/master) branch. Latest proof of concept development source code resides on [develop-poc](/safex/safexcore/tree/develop-poc) branch.
 
 Release procedure starts with freezing master branch and creating release branch, that is named *release-v.x.y.z* branch, where x, y and z are major, mid and minor version number, e.g. *release-v.0.1.2*.
 
