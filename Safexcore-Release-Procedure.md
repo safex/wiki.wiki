@@ -166,7 +166,6 @@ Test following actions:
   * Test sending tokens to another address with lowest mixin(1)
   * Test sending tokens to another address with short payment id
   * Test sending tokens to another address with long payment id
-  * Test sending tokens to another address
 * Check transaction history, if all receiving and sending transactions are listed
 
 
