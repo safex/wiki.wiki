@@ -73,8 +73,8 @@ Prepare 3 stage net test wallets, *wallet01*, *wallet02* and *wallet03*. They sh
   * Send safex cash from one wallet to another and test short payment id
   * Test sending cash with reduced ring size
   * Check if receiving wallet has received payments with `payments <PID>` command
-  * Check sending cash to interated address
-  * Check sending cash to subaddress
+  * Check sending cash to integrated address
+  * Check sending cash to sub-address
 * Check token transfer
   * Send safex token small amount from one wallet to another, check for dust handling
   * Send safex token larger amount from one wallet to another
@@ -82,8 +82,8 @@ Prepare 3 stage net test wallets, *wallet01*, *wallet02* and *wallet03*. They sh
   * Send safex token from one wallet to another and test short payment id
   * Test sending token with reduced ring size
   * Check if receiving wallet has received token payments with `payments <PID>` command
-  * Check sending token to interated address
-  * Check sending token to subaddress
+  * Check sending token to integrated address
+  * Check sending token to sub-address
 * Check if wallet is regularly updated with new blocks information
   * is correctly displaying balance updates, tx history, output updates?
 * Test token migration (only authorized person with advanced wallet)
@@ -127,7 +127,7 @@ Basic test of Safex 1 Click Mining App.
 * Run and sync one click CPU miner
 * Check token and cash initial balance
 * Test mining with one click CPU miner
-* Observe cash balance updates while mining is in probress
+* Observe cash balance updates while mining is in progress
 * Try to send cash with one click CPU miner and check for balance updates
 * Try to send tokens with one click CPU miner and check for balance updates
     
@@ -135,7 +135,6 @@ Basic test of Safex 1 Click Mining App.
 #### GPU Mining test
 
 If there were changes related to hash mining algorithm, GPU mining test is a must.
-
 
 Perform GPU solo mining test, information about build procedures are available [here](https://github.com/safex/safexcore/blob/release-v0.1.2/Mining.md).
 
@@ -145,6 +144,7 @@ Perform GPU solo mining test, information about build procedures are available [
 
 
 ### Safex Cash Orbiter Wallet
+
 
 
 ## Community tests
