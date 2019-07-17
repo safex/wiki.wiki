@@ -14,7 +14,7 @@ This branch source code is further used for all tests. If there are citical bug 
 
 ## Build test
 
-Static and dist *safexcore* source code build must be tested on the following platforms:
+Static *safexcore* source code build must be tested on the following platforms:
 
 * Ubuntu 16.04
 * Ubuntu 18.04
@@ -38,7 +38,7 @@ Perform core and unit tests on all platforms by building safexcore with `make st
 
 ## Stage network tests
 
-Stage network is used for realistic production prerelease testing. 
+Stage network is used for realistic production pre-release testing. 
 There are two stage network nodes *68.183.73.230* and *138.68.79.110* and stagenet explorer is available on this [link](http://68.183.73.230). Stage network should be used for all integration tests. 
 
 
