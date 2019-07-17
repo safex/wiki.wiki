@@ -147,7 +147,7 @@ Perform GPU solo mining test, information about build procedures are available [
 ### Safex Cash Orbiter Wallet
 
 
-
+## Community tests
 
 
 ## Release
