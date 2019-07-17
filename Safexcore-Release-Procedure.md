@@ -3,7 +3,7 @@
 # Safexcore release procedure
 
 
-This document describes release procedure of [safexcore](https://github.com/safex/safexcore) project.
+This document describes release procedure of [safexcore](https://github.com/safex/safexcore) project. This is a initial draft document, further refinements and updates of the procedure should follow.
 
 Development and bugfixes for current production release are performed on [develop](/safex/safexcore/tree/develop) branch. Latest stable source code is on [master](/safex/safexcore/tree/master) branch. Latest proof of concept development source code resides on [develop-poc](/safex/safexcore/tree/develop-poc) branch.
 
