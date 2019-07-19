@@ -45,6 +45,7 @@ There are two stage network nodes *68.183.73.230* and *138.68.79.110* and stagen
 ### Safexd node test
 
 - Confirm version number with *version* node command
+  - make sure it matches latest commit tag from release branch
 - Sync safexd node locally from scratch from existing network
 - Sync locally second safexd node (on different port) from newly synced safexd node in the previous step
 - Check blockchain height with `print_height`
