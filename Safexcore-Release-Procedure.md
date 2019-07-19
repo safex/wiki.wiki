@@ -54,7 +54,6 @@ There are two stage network nodes *68.183.73.230* and *138.68.79.110* and stagen
 - Print block (//todo insert block hashes here) with `print_block <blockh_height>` command
 - Print series of blockcs (//todo insert block numbers here) with `print_bc <height1> <height2>` commands
 - Check safexd node mining by mining couple of blocks (`start_mining`, `stop_mining` commands)
-- Check if key image (//todo insert here) is spent with (`is_key_image_spent <key_image>`)
 - Print coinbase tx sum for number of blocks `print_coinbase_tx_sum <start_height> [<block_count>]`
 - Print print_migrated_token_sum tx sum for number of blocks `print_migrated_token_sum <start_height> [<block_count>]`
 
